@@ -1,6 +1,9 @@
 # ccc_nsoran
 
-Near-RT RIC에서 ns-3 mmWave 셀을 제어하기 위한 두 xApp이다. RIC 플랫폼(e2term, e2mgr, submgr)은 수정하지 않는다. 이 디렉터리는 아직 git 저장소가 아니고 GitHub 원격도 없다.
+Near-RT RIC에서 ns-3 mmWave 셀을 제어하기 위한 두 xApp이다. RIC 플랫폼(e2term, e2mgr, submgr)은 수정하지 않는다.
+
+- 저장소: https://github.com/jaewook2/ccc_nsoran
+- 브랜치: `ccc`
 
 | 디렉터리 | 역할 |
 |---|---|
