@@ -1,0 +1,54 @@
+{
+    "name": "policy",
+    "version": "1.0.0",
+    "containers": [
+        {
+            "name": "policy",
+            "image": {
+                "registry": "example.com:80",
+                "name": "policy",
+                "tag": "1.0.0",
+                "pull-policy": "IfNotPresent"
+            }
+        }
+    ],
+    "livenessProbe": {
+        "httpGet": {
+            "path": "ric/v1/health/alive",
+            "port": 8080
+        },
+        "initialDelaySeconds": 5,
+        "periodSeconds": 15
+    },
+    "readinessProbe": {
+        "httpGet": {
+            "path": "ric/v1/health/ready",
+            "port": 8080
+        },
+        "initialDelaySeconds": 5,
+        "periodSeconds": 15
+    },
+    "messaging": {
+        "ports": [
+            {
+                "name": "http",
+                "container": "policy",
+                "port": 8080,
+                "description": "health"
+            }
+        ]
+    },
+    "controls": {
+        "service": "observe",
+        "sink": "log",
+        "intervalSeconds": 10,
+        "measurements": ["cellMetrics_gNB", "UeMetrics_gNB"],
+        "range": "-1m",
+        "influxUrl": "http://ricplt-influxdb.ricplt:8086",
+        "influxOrg": "my-org",
+        "influxBucket": "kpimon",
+        "influxToken": "client",
+        "cccAddress": "service-ricxapp-ccc-grpc-server.ricxapp:7778",
+        "httpPort": "8080"
+    }
+}

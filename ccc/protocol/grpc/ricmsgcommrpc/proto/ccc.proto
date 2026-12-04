@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package ccc;
+
+// External command. One request is one cell and one style.
+// asmMode 1..6 selects style 2. administrativeState selects style 3.
+// Leave the unused field empty (asmMode 0).
+message CccControlReq {
+  string cellId = 1;
+  int32 asmMode = 2;
+  string administrativeState = 3;
+  // Optional. When set, only this E2 inventory name is considered.
+  string ranName = 4;
+  // Optional. 0 uses the xApp config requestor id.
+  int64 ricRequestorId = 5;
+}
+
+// rspCode 0 means the RIC Control Request was handed to E2 termination.
+// It does not mean the gNB applied the command. The control outcome is not a result.
+message CccControlRsp {
+  int32 rspCode = 1;
+  string description = 2;
+}
+
+service MsgComm {
+  rpc SendCccControl(CccControlReq) returns (CccControlRsp);
+}

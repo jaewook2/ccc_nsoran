@@ -1,0 +1,83 @@
+{
+  "name": "ccc",
+  "version": "1.0.0",
+  "containers": [
+    {
+      "name": "ccc",
+      "image": {
+        "registry": "example.com:80",
+        "name": "ccc",
+        "tag": "1.0.0",
+        "pull-policy": "IfNotPresent"
+      }
+    }
+  ],
+  "livenessProbe": {
+    "httpGet": {
+      "path": "ric/v1/health/alive",
+      "port": 8080
+    },
+    "initialDelaySeconds": 5,
+    "periodSeconds": 15
+  },
+  "readinessProbe": {
+    "httpGet": {
+      "path": "ric/v1/health/ready",
+      "port": 8080
+    },
+    "initialDelaySeconds": 5,
+    "periodSeconds": 15
+  },
+  "messaging": {
+    "ports": [
+      {
+        "name": "http",
+        "container": "ccc",
+        "port": 8080,
+        "description": "http service"
+      },
+      {
+        "name": "grpc-server",
+        "container": "ccc",
+        "port": 7778,
+        "description": "external CCC command"
+      },
+      {
+        "name": "rmrroute",
+        "container": "ccc",
+        "port": 4561,
+        "description": "rmr route port for ccc"
+      },
+      {
+        "name": "rmrdata",
+        "container": "ccc",
+        "port": 4560,
+        "rxMessages": [],
+        "txMessages": ["RIC_CONTROL_REQ"],
+        "policies": [1],
+        "description": "rmr data port for ccc"
+      }
+    ]
+  },
+  "rmr": {
+    "protPort": "tcp:4560",
+    "maxSize": 4096,
+    "numWorkers": 1,
+    "txMessages": ["RIC_CONTROL_REQ"],
+    "rxMessages": [],
+    "policies": [1]
+  },
+  "controls": {
+    "grpcPort": "7778",
+    "ricRequestorId": 1004,
+    "logLevel": 3,
+    "logger": {
+      "level": 3
+    },
+    "controlAckTimer": 2,
+    "e2mgrUrl": "http://service-ricplt-e2mgr-http.ricplt.svc.cluster.local:3800"
+  },
+  "db": {
+    "waitForSdl": false
+  }
+}
